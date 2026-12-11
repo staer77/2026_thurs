@@ -5,6 +5,7 @@ import Profile from "./screens/Profile";
 import LoginAccount from "./screens/Login-Account";
 import CreateAccount from "./screens/Create-Account";
 import Layout from "./screens/Layout";
+import AuthProvider from "./provider/AuthProvider";
 
 // 전역변수,함수
 // 페이지 분배를 위한 router 생성
@@ -40,7 +41,9 @@ const router = createBrowserRouter([
 function App() {
   return (
     <div style={{ height: "100vh" }}>
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </div>
   );
 }

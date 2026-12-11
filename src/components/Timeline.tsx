@@ -7,12 +7,10 @@ function Timeline() {
   // 버튼 누르면 데이터 추가되는 함수
   const [data, setData] = useState<IPost[]>([]);
   // 데이터를 불러오는 동안 로딩 처리를 할 State
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState(true);
 
   // 서버로부터 데이터 가져오기
   const getData = async () => {
-    // -- Loading start
-    setLoading(true);
     // 서버에서 게시글 받아오기(최신순)
     const result = await getPosts();
     // 받아온 데이터를 State에 할당(저장)
@@ -26,7 +24,16 @@ function Timeline() {
   // Mount(컴포넌트가 생성=페이지가 접속했을 때)
   // + 조건들을 만족할 때 마다 코드실행
   useEffect(() => {
-    getData();
+    let active = true;
+    void getPosts().then((posts) => {
+      if (active) {
+        setData(posts);
+        setLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Loading 중일 때 보일 화면
@@ -37,10 +44,15 @@ function Timeline() {
   return (
     <div style={{ flex: 1 }}>
       <h4>불러온 데이터의 개수: {data.length}개</h4>
-      <button onClick={getData}>데이터 추가</button>
+      <button onClick={() => {
+        // -- Loading start
+        setLoading(true);
+        void getData();
+      }}>데이터 추가</button>
       {data.map((post, index) => {
         return (
           <Post
+            key={index}
             title={post.title}
             text={post.text}
             writer_name={post.writer_name}

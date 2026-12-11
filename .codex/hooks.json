@@ -1,0 +1,1 @@
+{"hooks":{"PreToolUse":[{"matcher":".*","hooks":[{"type":"command","command":"node \"C:/GPT_PROJECTS/MY_FIRST_WEB/tools/codex-pre-tool-review.cjs\"","timeout":5}]}]}}
